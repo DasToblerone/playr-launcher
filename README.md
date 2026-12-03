@@ -20,29 +20,54 @@ Ein Zufallsgenerator für deine Steam-Spiele, mit der alten Bibliothek als zweit
 
 Geschrieben in C++ mit der Win32-API und GDI+, ohne weitere Abhängigkeiten. Einstellungen und Bilder liegen unter `%APPDATA%\PLAYR-Launcher`. Die App liest Steams Dateien nur und schreibt nur in diesen Ordner.
 
-## Aus dem Quellcode bauen
+## Herunterladen
 
-Du brauchst keine Programmierkenntnisse, nur Windows 10/11 (64 Bit) und etwa 10 Minuten.
+Der einfachste Weg: Unter [Releases](https://github.com/DasToblerone/playr-launcher/releases/latest) die Datei `PLAYR-Launcher.exe` herunterladen und doppelklicken. Installieren musst du nichts.
 
-1. **Compiler installieren** (einmalig, etwa 3 GB). Drücke die Windows-Taste, tippe `cmd`, öffne die Eingabeaufforderung und füge diesen Befehl ein:
+Zeigt Windows „Der Computer wurde durch Windows geschützt“, klick auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“. Die Warnung kommt, weil die Datei nicht signiert ist.
+
+## Selbst bauen (Schritt für Schritt)
+
+Du brauchst nur einen Windows-PC (10 oder 11) und etwa 15 Minuten. Programmieren musst du nicht können.
+
+**Schritt 1: Werkzeug installieren (nur beim ersten Mal)**
+
+1. Drück die Windows-Taste, tipp `cmd` und drück Enter. Ein schwarzes Fenster geht auf.
+2. Kopier diese Zeile, füg sie mit Rechtsklick in das Fenster ein und drück Enter:
    ```
    winget install Microsoft.VisualStudio.2022.BuildTools --override "--wait --passive --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
    ```
-   Bestätige die Windows-Rückfrage mit „Ja“ und warte, bis das Fenster fertig ist. Das enthält auch CMake und Ninja. Ohne `winget` geht es auch von Hand: die „Build Tools für Visual Studio“ von [visualstudio.microsoft.com](https://visualstudio.microsoft.com/downloads/) laden und den Workload „Desktopentwicklung mit C++“ ankreuzen.
-2. **Quellcode holen:** Auf GitHub oben rechts „Code“ → „Download ZIP“ und die ZIP-Datei entpacken, zum Beispiel nach `C:\playr-launcher`. Mit Git geht auch `git clone https://github.com/DasToblerone/playr-launcher`.
-3. **Richtige Eingabeaufforderung öffnen:** Windows-Taste drücken, `x64 Native Tools` tippen und „x64 Native Tools Command Prompt for VS 2022“ öffnen. Die normale Eingabeaufforderung reicht hier nicht, denn nur diese kennt den Compiler.
-4. **In den Ordner wechseln.** Bei einem anderen Ordner den Pfad anpassen; liegt er auf einem anderen Laufwerk, zuerst dessen Buchstaben eingeben, zum Beispiel `D:`:
-   ```
-   cd C:\playr-launcher
-   ```
-5. **Bauen:** Diese beiden Befehle nacheinander eingeben, der zweite braucht etwa eine halbe Minute:
-   ```
-   cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-   cmake --build build
-   ```
-6. **Fertig:** Die Datei `PLAYR-Launcher.exe` liegt jetzt im Unterordner `build`. Ein Doppelklick startet sie.
+3. Fragt Windows „Möchten Sie zulassen …?“, klick auf „Ja“.
+4. Warte, bis die Installation fertig ist (etwa 3 GB, je nach Internet 5 bis 15 Minuten). Dann kannst du das Fenster schließen.
 
-Kommt „cmake wird nicht erkannt“, wurde nicht die Eingabeaufforderung aus Schritt 3 benutzt, oder die Installation aus Schritt 1 ist nicht fertig. Wenn der Bau mit einer Fehlermeldung abbricht, hilft ein [Issue](https://github.com/DasToblerone/playr-launcher/issues) mit dem Text der Meldung.
+**Schritt 2: Quellcode herunterladen**
+
+1. Klick oben auf dieser Seite auf den grünen Knopf „Code“ und dann auf „Download ZIP“.
+2. Rechtsklick auf die heruntergeladene ZIP-Datei → „Alle extrahieren …“ → als Ziel `C:\playr-launcher` eintragen → „Extrahieren“.
+
+**Schritt 3: Das richtige Fenster öffnen**
+
+Drück die Windows-Taste, tipp `x64 Native` und öffne „x64 Native Tools Command Prompt for VS 2022“. Wichtig: Das normale `cmd` aus Schritt 1 funktioniert hier nicht.
+
+**Schritt 4: Bauen**
+
+Gib diese drei Zeilen nacheinander ein und drück nach jeder Zeile Enter:
+```
+cd C:\playr-launcher\playr-launcher-main
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+```
+Die letzte Zeile braucht etwa eine halbe Minute.
+
+**Schritt 5: Starten**
+
+Öffne im Explorer den Ordner `C:\playr-launcher\playr-launcher-main\build` und doppelklick auf `PLAYR-Launcher.exe`. Fertig!
+
+**Wenn etwas nicht klappt**
+
+- „Das System kann den angegebenen Pfad nicht finden“: Schau im Explorer nach, wie der Ordner genau heißt, und pass die `cd`-Zeile an.
+- „cmake wird nicht erkannt“: Du bist im falschen Fenster (siehe Schritt 3), oder die Installation aus Schritt 1 ist noch nicht fertig.
+- Eine andere Fehlermeldung: Öffne ein [Issue](https://github.com/DasToblerone/playr-launcher/issues) und kopier den Text der Meldung hinein.
 
 ## Projektstruktur
 
